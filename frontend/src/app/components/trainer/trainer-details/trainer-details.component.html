@@ -1,0 +1,50 @@
+<div class="trainer-details-container">
+  <div class="header-section">
+    <button mat-icon-button (click)="goBack()" matTooltip="Go Back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="page-title">Trainer Details</h1>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading trainer details...</p>
+  </div>
+
+  <mat-card *ngIf="!loading && trainer">
+    <mat-card-content>
+      <div class="details-grid">
+        <div class="detail-item">
+          <label>Employee ID</label>
+          <p>{{ trainer.empId }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Name</label>
+          <p>{{ trainer.name }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Email</label>
+          <p>{{ trainer.email }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Phone</label>
+          <p>{{ trainer.phone || 'N/A' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Experience (Years)</label>
+          <p>{{ trainer.experience_years }}</p>
+        </div>
+
+        <div class="detail-item" *ngIf="trainer.created_at">
+          <label>Created At</label>
+          <p>{{ trainer.created_at | date:'medium' }}</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

@@ -1,0 +1,42 @@
+.subject-add-container {
+  max-width: 600px;
+  margin: 0 auto;
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 24px;
+  }
+
+  mat-card {
+    mat-card-content {
+      padding: 32px;
+    }
+
+    mat-form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 24px;
+
+      .button-spinner {
+        display: inline-block;
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .subject-add-container {
+    mat-card-content {
+      padding: 20px;
+    }
+  }
+}
+

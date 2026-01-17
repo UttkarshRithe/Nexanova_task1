@@ -1,0 +1,68 @@
+<div class="subject-details-container">
+  <div class="header-section">
+    <button mat-icon-button (click)="goBack()" matTooltip="Go Back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="page-title">Subject Details</h1>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading subject details...</p>
+  </div>
+
+  <div *ngIf="!loading && subject">
+    <mat-card class="subject-info-card">
+      <mat-card-header>
+        <mat-card-title>{{ subject.subjectName }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="details-section">
+          <div class="detail-item">
+            <label>Subject ID</label>
+            <p>{{ subject.subjectId }}</p>
+          </div>
+
+          <div class="detail-item" *ngIf="subject.description">
+            <label>Description</label>
+            <p>{{ subject.description }}</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="trainers-card" *ngIf="subject.trainers && subject.trainers.length > 0">
+      <mat-card-header>
+        <mat-card-title>Trainers Teaching This Subject</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="trainers-list">
+          <mat-card class="trainer-card" *ngFor="let trainer of subject.trainers">
+            <mat-card-content>
+              <h3>{{ trainer.name }}</h3>
+              <p><strong>Email:</strong> {{ trainer.email }}</p>
+              <p><strong>Phone:</strong> {{ trainer.phone || 'N/A' }}</p>
+              <p><strong>Experience:</strong> {{ trainer.experience_years }} years</p>
+              <div *ngIf="trainer.topics" class="topics-section">
+                <strong>Topics:</strong>
+                <div class="topics-container">
+                  <span class="topic-chip" *ngFor="let topic of trainer.topics.split(',')">
+                    {{ topic.trim() }}
+                  </span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="!subject.trainers || subject.trainers.length === 0">
+      <mat-card-content class="empty-state">
+        <mat-icon>people_outline</mat-icon>
+        <p>No trainers are currently assigned to this subject.</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

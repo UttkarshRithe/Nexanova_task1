@@ -1,0 +1,137 @@
+.trainer-add-container {
+  max-width: 900px;
+  margin: 0 auto;
+
+  .page-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 24px;
+  }
+
+  mat-card {
+    mat-card-content {
+      padding: 32px;
+    }
+
+    mat-form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 24px;
+
+      .button-spinner {
+        display: inline-block;
+        margin-right: 8px;
+      }
+    }
+  }
+
+  .subjects-section {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 2px solid #e0e0e0;
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+
+      h3 {
+        font-size: 20px;
+        font-weight: 500;
+        color: #2c3e50;
+        margin: 0;
+      }
+
+      button {
+        mat-icon {
+          margin-right: 8px;
+        }
+      }
+    }
+
+    .subjects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      .subject-item {
+        .subject-card {
+          background-color: #f8f9fa;
+          border-left: 4px solid #3498db;
+
+          mat-card-content {
+            padding: 16px;
+          }
+
+          .subject-fields {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+
+            .subject-select {
+              flex: 1;
+              min-width: 200px;
+            }
+
+            .topics-input {
+              flex: 2;
+              min-width: 250px;
+            }
+          }
+        }
+      }
+    }
+
+    .hint-text {
+      color: #7f8c8d;
+      font-size: 14px;
+      font-style: italic;
+      margin: 16px 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .trainer-add-container {
+    mat-card-content {
+      padding: 20px;
+    }
+
+    .subjects-section {
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        button {
+          width: 100%;
+        }
+      }
+
+      .subjects-list {
+        .subject-item {
+          .subject-card {
+            .subject-fields {
+              flex-direction: column;
+
+              .subject-select,
+              .topics-input {
+                width: 100%;
+                min-width: unset;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

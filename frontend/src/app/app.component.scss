@@ -1,0 +1,88 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 250px;
+  background-color: #2c3e50;
+  color: white;
+}
+
+.sidenav-header {
+  padding: 20px;
+  background-color: #1a252f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    color: #3498db;
+  }
+  
+  .subtitle {
+    margin: 5px 0 0 0;
+    font-size: 12px;
+    color: #bdc3c7;
+  }
+}
+
+mat-nav-list {
+  padding-top: 0;
+  
+  a {
+    color: white;
+    text-decoration: none;
+    
+    mat-icon {
+      margin-right: 10px;
+      color: #bdc3c7;
+    }
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    &.active {
+      background-color: #3498db;
+      
+      mat-icon {
+        color: white;
+      }
+    }
+  }
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.menu-button {
+  margin-right: 10px;
+}
+
+.toolbar-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.content-wrapper {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .sidenav {
+    width: 200px;
+  }
+  
+  .content-wrapper {
+    padding: 16px;
+  }
+}
+

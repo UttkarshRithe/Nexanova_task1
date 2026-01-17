@@ -1,0 +1,101 @@
+<div class="trainer-list-container">
+  <div class="header-section">
+    <h1 class="page-title">Trainers</h1>
+    <button mat-raised-button color="primary" (click)="addTrainer()">
+      <mat-icon>add</mat-icon>
+      Add Trainer
+    </button>
+  </div>
+
+  <!-- Search by Trainer ID -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <form [formGroup]="searchForm" (ngSubmit)="searchByTrainerId()" class="search-form">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search by Trainer ID</mat-label>
+          <input matInput formControlName="trainerId" placeholder="Enter trainer ID" type="number">
+          <mat-icon matPrefix>search</mat-icon>
+          <mat-error *ngIf="searchForm.get('trainerId')?.hasError('required') && searchForm.get('trainerId')?.touched">
+            Trainer ID is required
+          </mat-error>
+          <mat-error *ngIf="searchForm.get('trainerId')?.hasError('pattern') && searchForm.get('trainerId')?.touched">
+            Please enter a valid number
+          </mat-error>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="searching || searchForm.invalid" class="search-button">
+          <mat-spinner diameter="20" *ngIf="searching" class="button-spinner"></mat-spinner>
+          <mat-icon *ngIf="!searching">search</mat-icon>
+          <span *ngIf="!searching">Search</span>
+          <span *ngIf="searching">Searching...</span>
+        </button>
+        <button mat-button type="button" (click)="clearSearch()" [disabled]="searching" class="clear-button">
+          Clear
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="!loading && trainers.length > 0">
+    <mat-card-content>
+      <table mat-table [dataSource]="trainers" class="trainer-table">
+        <ng-container matColumnDef="empId">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let trainer">{{ trainer.empId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let trainer">{{ trainer.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let trainer">{{ trainer.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef>Phone</th>
+          <td mat-cell *matCellDef="let trainer">{{ trainer.phone || 'N/A' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="experience_years">
+          <th mat-header-cell *matHeaderCellDef>Experience (Years)</th>
+          <td mat-cell *matCellDef="let trainer">{{ trainer.experience_years }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let trainer">
+            <button mat-icon-button color="primary" (click)="viewDetails(trainer.empId)" matTooltip="View Details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteTrainer(trainer.empId, trainer.name)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading trainers...</p>
+  </div>
+
+  <mat-card *ngIf="!loading && trainers.length === 0">
+    <mat-card-content class="empty-state">
+      <mat-icon>people_outline</mat-icon>
+      <h3>No trainers found</h3>
+      <p>Get started by adding your first trainer.</p>
+      <button mat-raised-button color="primary" (click)="addTrainer()">
+        <mat-icon>add</mat-icon>
+        Add Trainer
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>
+
